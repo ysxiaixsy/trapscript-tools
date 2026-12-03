@@ -4,6 +4,7 @@
   "description": "Syntax colouring, snippets, a file icon, and a Run button for TrapScript (.trap) files.",
   "version": "0.1.0",
   "publisher": "trapscript",
+  "icon": "icons/trapscript.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/ysxiaixsy/cmsc-124-rust"
