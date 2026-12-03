@@ -1,0 +1,9 @@
+# Builds the interpreter pinned in interpreter\ and names it trap.exe, in dist\.
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+cargo build --release --manifest-path (Join-Path $root 'interpreter\Cargo.toml')
+if ($LASTEXITCODE -ne 0) { throw 'cargo build failed.' }
+$dist = Join-Path $root 'dist'
+New-Item -ItemType Directory -Force $dist | Out-Null
+Copy-Item (Join-Path $root 'interpreter\target\release\cmsc-124-rust.exe') (Join-Path $dist 'trap.exe') -Force
+Write-Host "Built $dist\trap.exe"
