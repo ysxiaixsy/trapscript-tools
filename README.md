@@ -80,3 +80,6 @@ so the submodule can be checked out.
   it means changing the interpreter repo, which is being graded until Dec 9.
 - There is no `trapscript --version` yet, for the same reason.
 - The extension colours syntax but doesn't check it as you type yet.
+- A file that starts with a byte-order mark (some Windows editors add one, and Windows PowerShell
+  adds one when piping text) is rejected with `Unexpected character` on line 1. The fix is for the
+  interpreter to skip a leading byte-order mark, which also means changing the interpreter repo.
