@@ -151,7 +151,7 @@ uninstalled from Windows' Apps settings.
 
 `vscode/` is the extension: colouring, the file icon, comments and brackets, snippets, and a Run
 button. See `vscode/README.md`. Package it with `npx @vscode/vsce package --skip-license` inside
-`vscode/`, then install the `.vsix` with `code --install-extension trapscript-0.1.0.vsix`.
+`vscode/`, then install the `.vsix` with `code --install-extension trapscript-0.1.1.vsix`.
 
 ## Releases
 
