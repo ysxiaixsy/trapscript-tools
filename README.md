@@ -7,6 +7,84 @@ The interpreter itself lives in its own repository and is pinned here as the `in
 submodule, so this repo never changes it. To move to a newer interpreter, check out the commit you
 want inside `interpreter/` and commit the submodule.
 
+## Get started
+
+### 1. Install TrapScript
+
+Download from the [latest release](https://github.com/ysxiaixsy/trapscript-tools/releases/latest).
+
+**Windows:** download `trapscript-<version>-setup.exe` and run it. It isn't code-signed, so Windows
+SmartScreen may say "Windows protected your PC": choose **More info**, then **Run anyway**. It
+installs for your user only, with no administrator rights, and puts `trapscript` on your PATH.
+Uninstall it from Windows' Apps settings.
+
+**macOS (Apple silicon):** download `trapscript-macos-arm64`, then:
+
+```
+chmod +x trapscript-macos-arm64
+mkdir -p ~/.local/bin && mv trapscript-macos-arm64 ~/.local/bin/trapscript
+xattr -d com.apple.quarantine ~/.local/bin/trapscript
+```
+
+The last line lets macOS run a download that isn't signed. If `~/.local/bin` isn't on your PATH,
+add `export PATH="$HOME/.local/bin:$PATH"` to your shell profile.
+
+**Linux (x86-64):** download `trapscript-linux-x64`, then:
+
+```
+chmod +x trapscript-linux-x64
+mkdir -p ~/.local/bin && mv trapscript-linux-x64 ~/.local/bin/trapscript
+```
+
+Open a **new** terminal and check it works by starting the REPL:
+
+```
+trapscript
+> spittin "hello";
+hello
+```
+
+Close the REPL with Ctrl+Z then Enter on Windows, or Ctrl+D on macOS and Linux.
+
+### 2. Add the VS Code extension (optional)
+
+Download `trapscript.vsix` from the same release. In VS Code, open the Extensions view, click
+**⋯** at the top, choose **Install from VSIX…**, and pick the file. Restart VS Code so it sees the
+new `trapscript` command. You get colouring, the TrapScript file icon, snippets, and a ▶ Run
+button for `.trap` files.
+
+### 3. Write your first program
+
+Save this as `hello.trap`:
+
+```
+hold name = "world";
+spittin "hello, " + name;
+
+motion double(n) {
+  typeshi n * 2;
+}
+spittin "two doubled is " + sayit(double(2));
+```
+
+Run it with the ▶ button in VS Code, or from a terminal:
+
+```
+trapscript hello.trap
+```
+
+```
+hello, world
+two doubled is 4
+```
+
+`hold` makes a variable, `spittin` prints, `motion` makes a function, and `typeshi` returns from
+it. `sayit` turns a number into text, because TrapScript never does that for you. The full
+language is described in the
+[TrapScript README](https://github.com/ysxiaixsy/cmsc-124-rust#readme), and
+[`examples/hustle.trap`](https://github.com/ysxiaixsy/cmsc-124-rust/blob/main/examples/hustle.trap)
+is a longer program to read.
+
 ## Use it
 
 ```
