@@ -7,4 +7,5 @@ exe=""
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) exe=".exe" ;; esac
 mkdir -p "$root/dist"
 cp "$root/interpreter/target/release/cmsc-124-rust$exe" "$root/dist/trapscript$exe"
+if [[ -n "$exe" ]]; then powershell -NoProfile -File "$root/scripts/set-icon.ps1"; fi
 echo "built $root/dist/trapscript$exe"
