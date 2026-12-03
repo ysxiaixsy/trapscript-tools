@@ -1,0 +1,62 @@
+# builds trap for Windows, macOS, and Linux, plus the Windows installer, and attaches them to a
+# GitHub release when a version tag (v0.1.0, ...) is pushed. run it by hand to just build
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            bin: trap.exe
+            asset: trap-windows-x64.exe
+          - os: macos-latest
+            bin: trap
+            asset: trap-macos-arm64
+          - os: ubuntu-latest
+            bin: trap
+            asset: trap-linux-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: build trap
+        shell: bash
+        run: ./scripts/build.sh
+      - name: run a program with it
+        shell: bash
+        run: ./dist/${{ matrix.bin }} interpreter/examples/functions.trap
+      - name: build the Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\trapscript.iss
+      - name: name the binary for its platform
+        shell: bash
+        run: mv dist/${{ matrix.bin }} dist/${{ matrix.asset }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/*
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
