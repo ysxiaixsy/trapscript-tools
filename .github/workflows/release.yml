@@ -39,6 +39,9 @@ jobs:
         run: |
           choco install innosetup --no-progress -y
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\trapscript.iss
+          # a copy without the version in its name, so releases/latest/download/trapscript-setup.exe
+          # always gets the newest installer
+          Copy-Item dist\trapscript-*-setup.exe dist\trapscript-setup.exe
       - name: name the binary for its platform
         shell: bash
         run: mv dist/${{ matrix.bin }} dist/${{ matrix.asset }}
