@@ -17,6 +17,9 @@ OutputBaseFilename=trapscript-{#AppVersion}-setup
 Compression=lzma2
 SolidCompression=yes
 UninstallDisplayName=TrapScript
+; the logo, on the installer itself and beside TrapScript in Windows' Apps list
+SetupIconFile=trapscript.ico
+UninstallDisplayIcon={app}\bin\trapscript.exe
 
 [Files]
 Source: "..\dist\trapscript.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
