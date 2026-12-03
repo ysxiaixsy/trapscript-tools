@@ -137,7 +137,7 @@ removes it.
 
 ## Windows installer
 
-`installer/trapscript.iss` builds `trapscript-0.1.1-setup.exe` with [Inno Setup 6](https://jrsoftware.org/isinfo.php):
+`installer/trapscript.iss` builds `trapscript-0.1.2-setup.exe` with [Inno Setup 6](https://jrsoftware.org/isinfo.php):
 
 ```
 .\scripts\build.ps1
