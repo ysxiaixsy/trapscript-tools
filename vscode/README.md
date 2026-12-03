@@ -1,6 +1,6 @@
 # TrapScript for VS Code
 
-Support for [TrapScript](https://github.com/ysxiaixsy/cmsc-124-rust), a small scripting language
+Support for [TrapScript](https://github.com/ysxiaixsy/trapscript), a small scripting language
 written in internet slang, in `.trap` files:
 
 - syntax colouring, including `we out` as a deal's fallback while `we` and `out` stay ordinary names

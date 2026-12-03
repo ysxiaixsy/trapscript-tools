@@ -1,6 +1,6 @@
 # TrapScript tools
 
-Turns [TrapScript](https://github.com/ysxiaixsy/cmsc-124-rust) into something you install like
+Turns [TrapScript](https://github.com/ysxiaixsy/trapscript) into something you install like
 Python: a `trapscript` command on your PATH, and a VS Code extension for `.trap` files.
 
 The interpreter itself lives in its own repository and is pinned here as the `interpreter/`
@@ -94,8 +94,8 @@ two doubled is 4
 `hold` makes a variable, `spittin` prints, `motion` makes a function, and `typeshi` returns from
 it. `sayit` turns a number into text, because TrapScript never does that for you. The full
 language is described in the
-[TrapScript README](https://github.com/ysxiaixsy/cmsc-124-rust#readme), and
-[`examples/hustle.trap`](https://github.com/ysxiaixsy/cmsc-124-rust/blob/main/examples/hustle.trap)
+[TrapScript README](https://github.com/ysxiaixsy/trapscript#readme), and
+[`examples/hustle.trap`](https://github.com/ysxiaixsy/trapscript/blob/main/examples/hustle.trap)
 is a longer program to read.
 
 ## Use it
