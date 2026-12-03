@@ -1,6 +1,6 @@
-# builds trap for Windows, macOS, and Linux, the Windows installer, and the VS Code extension, and
-# attaches them to a
-# GitHub release when a version tag (v0.1.0, ...) is pushed. run it by hand to just build
+# builds trap for Windows, macOS, and Linux, the Windows installer, and the VS Code extension,
+# and attaches them all to a GitHub release when a version tag (v0.1.0, ...) is pushed. run it by
+# hand to just build them
 name: release
 
 on:
