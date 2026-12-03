@@ -1,0 +1,79 @@
+{
+  "name": "trapscript",
+  "displayName": "TrapScript",
+  "description": "Syntax colouring, snippets, a file icon, and a Run button for TrapScript (.trap) files.",
+  "version": "0.1.0",
+  "publisher": "trapscript",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ysxiaixsy/cmsc-124-rust"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "trapscript",
+        "aliases": ["TrapScript", "trapscript"],
+        "extensions": [".trap"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/trap-file.svg",
+          "dark": "./icons/trap-file.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "trapscript",
+        "scopeName": "source.trapscript",
+        "path": "./syntaxes/trapscript.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "trapscript",
+        "path": "./snippets/trapscript.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "trapscript.run",
+        "title": "Run TrapScript File",
+        "category": "TrapScript",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "trapscript.run",
+          "when": "resourceLangId == trapscript",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "trapscript.run",
+          "when": "editorLangId == trapscript"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TrapScript",
+      "properties": {
+        "trapscript.path": {
+          "type": "string",
+          "default": "trap",
+          "description": "The trap command, or the full path to trap.exe if it isn't on your PATH."
+        }
+      }
+    }
+  }
+}
