@@ -1,7 +1,7 @@
 ; The Windows installer, built with Inno Setup 6:  iscc installer\trapscript.iss
 ; Installs trapscript.exe for the current user (no administrator rights), puts it on the user PATH,
 ; and takes it off again on uninstall. Build dist\trapscript.exe first with scripts\build.ps1.
-#define AppVersion "0.1.0"
+#define AppVersion "0.1.1"
 
 [Setup]
 AppId={{B7A4D2E1-5C3F-4E8A-9D21-7F3C2A1B0E64}
