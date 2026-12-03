@@ -158,6 +158,12 @@ uninstalled from Windows' Apps settings.
 button. See `vscode/README.md`. Package it with `npx @vscode/vsce package --skip-license` inside
 `vscode/`, then install the `.vsix` with `code --install-extension trapscript-0.1.1.vsix`.
 
+It's published on the Visual Studio Marketplace under the publisher `trapscript`, by hand rather
+than from the release workflow. To publish a change: raise `"version"` in `vscode/package.json`,
+tag a release so the workflow builds `trapscript.vsix`, then upload that file at
+[marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage) (the
+extension's **⋯ → Update**). VS Code then updates everyone who installed it from the Marketplace.
+
 ## Releases
 
 `.github/workflows/release.yml` builds `trapscript` for Windows, macOS (Apple silicon), and Linux, the
