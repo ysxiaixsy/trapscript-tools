@@ -36,7 +36,15 @@ chmod +x trapscript-linux-x64
 mkdir -p ~/.local/bin && mv trapscript-linux-x64 ~/.local/bin/trapscript
 ```
 
-Open a **new** terminal and check it works by starting the REPL:
+Open a **new** terminal and check it's there:
+
+```
+trapscript --version
+TrapScript 0.1.0
+```
+
+That's the language's version, from the interpreter. A release here can repackage the same version
+of the language, so its number (v0.1.1, ...) can be ahead of it. Then start the REPL:
 
 ```
 trapscript
