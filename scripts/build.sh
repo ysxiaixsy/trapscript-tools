@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# builds the interpreter pinned in interpreter/ and names it trap, in dist/
+# builds the interpreter pinned in interpreter/ and names it trapscript, in dist/
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cargo build --release --manifest-path "$root/interpreter/Cargo.toml"
 exe=""
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) exe=".exe" ;; esac
 mkdir -p "$root/dist"
-cp "$root/interpreter/target/release/cmsc-124-rust$exe" "$root/dist/trap$exe"
-echo "built $root/dist/trap$exe"
+cp "$root/interpreter/target/release/cmsc-124-rust$exe" "$root/dist/trapscript$exe"
+echo "built $root/dist/trapscript$exe"

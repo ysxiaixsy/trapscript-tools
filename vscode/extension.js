@@ -1,4 +1,4 @@
-// the TrapScript extension's one command: run the current .trap file with the installed trap.
+// the TrapScript extension's one command: run the current .trap file with the installed trapscript.
 // everything else (colouring, comments, brackets, snippets, the file icon) is declared in
 // package.json and needs no code
 const vscode = require('vscode');
@@ -23,23 +23,23 @@ function activate(context) {
       }
       await document.save();
 
-      const setting = vscode.workspace.getConfiguration('trapscript').get('path') || 'trap';
-      const trap = resolve(setting);
-      if (!trap) {
+      const setting = vscode.workspace.getConfiguration('trapscript').get('path') || 'trapscript';
+      const trapscript = resolve(setting);
+      if (!trapscript) {
         vscode.window.showErrorMessage(
-          `Can't find "${setting}". Install TrapScript, or set trapscript.path to the full path of trap.`
+          `Can't find "${setting}". Install TrapScript, or set trapscript.path to the full path of trapscript.exe.`
         );
         return;
       }
 
-      // trap runs as the terminal's own process, so no shell has to quote the paths, and a
+      // trapscript runs as the terminal's own process, so no shell has to quote the paths, and a
       // program that reads input with spill can be typed into. the old run's terminal goes first
       for (const terminal of vscode.window.terminals) {
         if (terminal.name === TERMINAL_NAME) terminal.dispose();
       }
       const terminal = vscode.window.createTerminal({
         name: TERMINAL_NAME,
-        shellPath: trap,
+        shellPath: trapscript,
         shellArgs: [document.fileName],
         cwd: path.dirname(document.fileName),
       });

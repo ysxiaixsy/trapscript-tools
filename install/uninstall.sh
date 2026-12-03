@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# removes the trap that install.sh put in place
+# removes the trapscript that install.sh put in place
 set -euo pipefail
 prefix="${PREFIX:-$HOME/.local}"
-if [ -f "$prefix/bin/trap" ]; then
-  rm "$prefix/bin/trap"
-  echo "removed $prefix/bin/trap"
+if [ -f "$prefix/bin/trapscript" ]; then
+  rm "$prefix/bin/trapscript"
+  echo "removed $prefix/bin/trapscript"
 else
-  echo "nothing installed at $prefix/bin/trap"
+  echo "nothing installed at $prefix/bin/trapscript"
 fi

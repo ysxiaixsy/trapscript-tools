@@ -70,8 +70,8 @@
       "properties": {
         "trapscript.path": {
           "type": "string",
-          "default": "trap",
-          "description": "The trap command, or the full path to trap.exe if it isn't on your PATH."
+          "default": "trapscript",
+          "description": "The trapscript command, or the full path to trapscript.exe if it isn't on your PATH."
         }
       }
     }

@@ -1,6 +1,6 @@
 ; The Windows installer, built with Inno Setup 6:  iscc installer\trapscript.iss
-; Installs trap.exe for the current user (no administrator rights), puts it on the user PATH,
-; and takes it off again on uninstall. Build dist\trap.exe first with scripts\build.ps1.
+; Installs trapscript.exe for the current user (no administrator rights), puts it on the user PATH,
+; and takes it off again on uninstall. Build dist\trapscript.exe first with scripts\build.ps1.
 #define AppVersion "0.1.0"
 
 [Setup]
@@ -19,7 +19,7 @@ SolidCompression=yes
 UninstallDisplayName=TrapScript
 
 [Files]
-Source: "..\dist\trap.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\dist\trapscript.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
 
 [Registry]
 Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; ValueData: "{olddata};{app}\bin"; Check: NeedsAddPath(ExpandConstant('{app}\bin'))
