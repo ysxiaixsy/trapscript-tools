@@ -56,10 +56,15 @@ Close the REPL with Ctrl+Z then Enter on Windows, or Ctrl+D on macOS and Linux.
 
 ### 2. Add the VS Code extension (optional)
 
-Download `trapscript.vsix` from the same release. In VS Code, open the Extensions view, click
-**⋯** at the top, choose **Install from VSIX…**, and pick the file. Restart VS Code so it sees the
-new `trapscript` command. You get colouring, the TrapScript file icon, snippets, and a ▶ Run
-button for `.trap` files.
+In VS Code, open the Extensions view, search **TrapScript**, and click **Install**. It's
+[on the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=trapscript.trapscript)
+as `trapscript.trapscript`. Restart VS Code if it was open before you installed TrapScript, so it
+sees the new `trapscript` command. You get colouring, the TrapScript file icon, snippets, and a
+▶ Run button for `.trap` files.
+
+Without the Marketplace (VSCodium, Cursor, or offline), download `trapscript.vsix` from the same
+release instead, click **⋯** at the top of the Extensions view, choose **Install from VSIX…**,
+and pick the file.
 
 ### 3. Write your first program
 
