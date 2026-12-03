@@ -7,7 +7,7 @@
   "icon": "icons/trapscript.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ysxiaixsy/cmsc-124-rust"
+    "url": "https://github.com/ysxiaixsy/trapscript"
   },
   "engines": {
     "vscode": "^1.75.0"
