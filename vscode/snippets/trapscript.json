@@ -1,0 +1,42 @@
+{
+  "hold": {
+    "prefix": "hold",
+    "body": ["hold ${1:name} = ${2:value};"],
+    "description": "Declare a variable"
+  },
+  "locked": {
+    "prefix": "locked",
+    "body": ["locked ${1:name} = ${2:value};"],
+    "description": "Declare a constant"
+  },
+  "spittin": {
+    "prefix": "spittin",
+    "body": ["spittin ${1:value};"],
+    "description": "Print a value"
+  },
+  "ong": {
+    "prefix": "ong",
+    "body": ["ong (${1:condition}) {", "\t$0", "}"],
+    "description": "If"
+  },
+  "ong nah": {
+    "prefix": "ongnah",
+    "body": ["ong (${1:condition}) {", "\t$2", "} nah {", "\t$0", "}"],
+    "description": "If / else"
+  },
+  "spin": {
+    "prefix": "spin",
+    "body": ["spin (${1:condition}) {", "\t$0", "}"],
+    "description": "While loop"
+  },
+  "motion": {
+    "prefix": "motion",
+    "body": ["motion ${1:name}(${2:params}) {", "\t$0", "}"],
+    "description": "Function"
+  },
+  "deal": {
+    "prefix": "deal",
+    "body": ["deal {", "\t$1", "} we out {", "\t$0", "}"],
+    "description": "All-or-nothing block with a fallback"
+  }
+}
