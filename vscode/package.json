@@ -2,7 +2,7 @@
   "name": "trapscript",
   "displayName": "TrapScript",
   "description": "Syntax colouring, snippets, a file icon, and a Run button for TrapScript (.trap) files.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "trapscript",
   "icon": "icons/trapscript.png",
   "repository": {
